@@ -10,14 +10,18 @@ def read_wells(filename):
         reader = csv.DictReader(file)
 
         for row in reader:
-            well = {
-                "name":       row["name"],
-                "oil_rate":   float(row["oil_rate"]),
-                "water_rate": float(row["water_rate"]),
-                "gas_rate":   float(row["gas_rate"]),
-                "oil_price":  float(row["oil_price"])
-            }
-            wells.append(well)
+            try:
+                well = {
+                    "name":       row["name"],
+                    "oil_rate":   float(row["oil_rate"]),
+                    "water_rate": float(row["water_rate"]),
+                    "gas_rate":   float(row["gas_rate"]),
+                    "oil_price":  float(row["oil_price"])
+                }
+                wells.append(well)
+
+            except ValueError:
+                print("WARNING: Skipping row for", row["name"], "- invalid data found")
 
     return wells
 
